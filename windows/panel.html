@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WristNext</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f6fed' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='3'/%3E%3Cpath d='M9 6l1-4h4l1 4M9 18l1 4h4l1-4M11 10l2 2-2 2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0e1013; --surface: #16191e; --raised: #1c2027; --line: #272c35;
+    --text: #e6e8eb; --muted: #8a919c; --accent: #2f6fed;
+    --ok: #22c55e; --warn: #eab308; --off: #6b7280; --danger: #ef4444;
+    --r: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+         display: flex; justify-content: center; padding: 16px; -webkit-font-smoothing: antialiased; }
+  svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75;
+          stroke-linecap: round; stroke-linejoin: round; }
+
+  .card { width: 320px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  header .brand { font-weight: 600; font-size: 14px; letter-spacing: .2px; }
+  header .brand svg { color: var(--accent); width: 18px; height: 18px; }
+  .pill { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--off); }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); }
+
+  .body { padding: 14px; display: grid; gap: 12px; }
+
+  .watch { justify-self: center; width: 148px; height: 148px; border-radius: 36px; background: #000;
+           border: 5px solid #2a2f38; display: grid; place-content: center; text-align: center; gap: 2px; }
+  .watch .count { font-size: 40px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .watch .line { font-size: 12px; color: var(--muted); min-height: 16px; }
+
+  .rows { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--raised); }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row svg { color: var(--muted); }
+  .row .state { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+
+  .recent { display: flex; gap: 6px; min-height: 26px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px;
+          background: var(--raised); border: 1px solid var(--line); font-size: 11px; color: var(--muted);
+          font-variant-numeric: tabular-nums; }
+  .chip svg { width: 12px; height: 12px; color: var(--text); }
+  .empty { font-size: 12px; color: var(--off); }
+
+  details { border: 1px solid var(--line); border-radius: var(--r); background: var(--raised); }
+  summary { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { color: var(--muted); }
+  summary .chev { margin-left: auto; }
+  details[open] .chev.down, details:not([open]) .chev.up { display: none; }
+  .qr { padding: 2px 12px 12px; display: grid; justify-items: center; gap: 8px; }
+  .qr img { width: 168px; height: 168px; background: #fff; border-radius: 8px; padding: 6px; }
+  .qr code { font: 11px ui-monospace, Consolas, monospace; color: var(--muted); }
+  .hint { font-size: 11px; color: var(--muted); text-align: center; }
+
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px;
+           border-radius: 8px; border: 1px solid var(--line); background: var(--raised); color: var(--text);
+           font: 500 13px "Segoe UI", system-ui, sans-serif; cursor: pointer; transition: background .12s, border-color .12s, color .12s; }
+  button:hover { background: #232832; border-color: #343a46; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.danger:hover { color: var(--danger); border-color: rgba(239, 68, 68, .45); background: rgba(239, 68, 68, .08); }
+
+  .stopped { display: none; padding: 36px 14px; text-align: center; color: var(--muted); }
+  .stopped svg { width: 28px; height: 28px; margin-bottom: 10px; }
+  .stopped code { color: var(--text); font: 12px ui-monospace, Consolas, monospace; }
+  body.off .body { display: none; } body.off .stopped { display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M11 10l2 2-2 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-slides" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h.01M17.5 17.5h.01M21 21h-3v-3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-blank" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+</svg>
+
+<main class="card">
+  <header>
+    <span class="brand" style="display:inline-flex;align-items:center;gap:8px">
+      <svg class="i"><use href="#i-logo"/></svg>WristNext
+    </span>
+    <span class="pill"><span class="dot" id="srv"></span><span id="srvText">Stopped</span></span>
+  </header>
+
+  <section class="stopped">
+    <svg class="i"><use href="#i-power"/></svg>
+    <div>Server is not running.<br>Start <code>WristNext.bat</code></div>
+  </section>
+
+  <section class="body">
+    <div class="watch" title="What the watch shows">
+      <div class="count" id="count">0</div>
+      <div class="line" id="line"></div>
+    </div>
+
+    <div class="rows">
+      <div class="row">
+        <svg class="i"><use href="#i-phone"/></svg>Phone
+        <span class="state"><span class="dot" id="phone"></span><span id="phoneText">Waiting</span></span>
+      </div>
+      <div class="row">
+        <svg class="i"><use href="#i-slides"/></svg>PowerPoint
+        <span class="state"><span class="dot" id="ppt"></span><span id="pptText">Not focused</span></span>
+      </div>
+    </div>
+
+    <div class="recent" id="recent"></div>
+
+    <details id="pair">
+      <summary>
+        <svg class="i"><use href="#i-qr"/></svg>Install on phone
+        <svg class="i chev down"><use href="#i-down"/></svg>
+        <svg class="i chev up"><use href="#i-up"/></svg>
+      </summary>
+      <div class="qr">
+        <img id="qr" alt="QR code for the Android app">
+        <code id="url"></code>
+        <div class="hint" id="apkHint"></div>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button id="reset" type="button"><svg class="i"><use href="#i-reset"/></svg>Reset</button>
+      <button id="stop" type="button" class="danger"><svg class="i"><use href="#i-power"/></svg>Stop</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const ICON = { proxima: "i-next", anterior: "i-prev", play: "i-blank" };
+let first = true;
+
+function setState(dotId, textId, on, onText, offText, offClass = "") {
+  $(dotId).className = "dot " + (on ? "ok" : offClass);
+  $(textId).textContent = on ? onText : offText;
+}
+
+async function refresh() {
+  try {
+    const d = await (await fetch("/yonetim/durum", { cache: "no-store" })).json();
+    document.body.classList.remove("off");
+    setState("srv", "srvText", true, "Running", "Stopped");
+    $("count").textContent = d.siyah ? "—" : d.sayac;
+    $("line").textContent = d.linha;
+    setState("phone", "phoneText", d.telefon, "Connected", "Waiting");
+    setState("ppt", "pptText", d.ppt, "Focused", "Not focused", "warn");
+    $("url").textContent = d.url;
+    $("apkHint").textContent = d.apk ? "" : "Build the app first: windows\\build_apk.ps1";
+    $("recent").innerHTML = d.log.length
+      ? d.log.map(x => `<span class="chip"><svg class="i"><use href="#${ICON[x.tus] || "i-next"}"/></svg>${x.saat.slice(0, 5)}</span>`).join("")
+      : '<span class="empty">No presses yet</span>';
+    if (first) {
+      $("qr").src = "/yonetim/qr.svg";
+      $("pair").open = !d.telefon;
+      first = false;
+    }
+  } catch {
+    document.body.classList.add("off");
+    setState("srv", "srvText", false, "Running", "Stopped");
+  }
+}
+
+$("reset").onclick = () => fetch("/yonetim/sifirla", { method: "POST" }).then(refresh);
+$("stop").onclick = () => fetch("/yonetim/kapat", { method: "POST" }).finally(() => setTimeout(refresh, 600));
+
+refresh();
+setInterval(refresh, 1000);
+</script>
+</body>
+</html>

@@ -45,7 +45,7 @@ public class PunhoService extends Service {
     private Thread escuta;
     private volatile boolean vivo = true;
 
-    private String linha = "Conectando…";
+    private String linha = "Connecting…";
     private volatile int versao = 0;
     private volatile int ultimaNotif = -1; // -1: na primeira escuta não reapresenta avisos velhos
     private long ultimoBotao = 0;
@@ -56,9 +56,9 @@ public class PunhoService extends Service {
         super.onCreate();
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(
-                CANAL_FIXO, "Punho ligado", NotificationManager.IMPORTANCE_LOW));
+                CANAL_FIXO, "WristNext running", NotificationManager.IMPORTANCE_LOW));
         nm.createNotificationChannel(new NotificationChannel(
-                CANAL_AVISO, "Avisos do PC", NotificationManager.IMPORTANCE_DEFAULT));
+                CANAL_AVISO, "Messages from PC", NotificationManager.IMPORTANCE_DEFAULT));
 
         sessao = new MediaSession(this, "punho");
         sessao.setCallback(new MediaSession.Callback() {
@@ -125,7 +125,7 @@ public class PunhoService extends Service {
                 JSONObject r = new JSONObject(http("POST", "/botao?b=" + b, 8000));
                 aplicar(r.optString("linha", linha), r.optInt("versao", versao));
             } catch (Exception e) {
-                principal.post(() -> mostrar("PC fora do ar"));
+                principal.post(() -> mostrar("PC offline"));
             }
         });
         silencio();
@@ -154,7 +154,7 @@ public class PunhoService extends Service {
                 aplicar(r.optString("linha", linha), r.optInt("versao", versao));
             } catch (Exception e) {
                 if (!vivo) return;
-                principal.post(() -> mostrar("PC fora do ar"));
+                principal.post(() -> mostrar("PC offline"));
                 try { Thread.sleep(5000); } catch (InterruptedException ie) { return; }
             }
         }
@@ -197,7 +197,7 @@ public class PunhoService extends Service {
         linha = l;
         sessao.setMetadata(new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, l)
-                .putString(MediaMetadata.METADATA_KEY_ARTIST, "Punho v" + VERSAO)
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, "WristNext " + VERSAO)
                 .build());
         getSystemService(NotificationManager.class).notify(1, notificacaoFixa());
     }
@@ -206,7 +206,7 @@ public class PunhoService extends Service {
         return new Notification.Builder(this, CANAL_FIXO)
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentTitle(linha)
-                .setContentText("Punho v" + VERSAO)
+                .setContentText("WristNext " + VERSAO)
                 .setOngoing(true)
                 .addAction(new Notification.Action.Builder(null, "⏮", intencao("anterior", 1)).build())
                 .addAction(new Notification.Action.Builder(null, "⏯", intencao("play", 2)).build())

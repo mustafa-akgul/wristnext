@@ -12,7 +12,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:label="Punho"
+        android:label="WristNext"
         android:icon="@android:drawable/ic_media_play"
         android:usesCleartextTraffic="true">
 

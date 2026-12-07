@@ -29,23 +29,23 @@ public class MainActivity extends Activity {
         tela.setPadding(m, m, m, m);
 
         TextView explica = new TextView(this);
-        explica.setText("Punho v" + PunhoService.VERSAO + ": terminal do relógio.\n"
-                + "Toda a lógica mora na central do PC.\n");
+        explica.setText("WristNext " + PunhoService.VERSAO + "\n"
+                + "Address and key come from your PC. Tap Connect, then open Music on the watch.\n");
         tela.addView(explica);
 
         final EditText url = new EditText(this);
-        url.setHint("http://IP-do-PC:8787");
+        url.setHint("http://PC-IP:8787");
         url.setText(prefs.getString("url", PADRAO_URL));
         url.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
         tela.addView(url);
 
         final EditText token = new EditText(this);
-        token.setHint("token");
+        token.setHint("Key");
         token.setText(prefs.getString("token", BuildToken.TOKEN));
         tela.addView(token);
 
         Button ligar = new Button(this);
-        ligar.setText("Ligar");
+        ligar.setText("Connect");
         ligar.setOnClickListener(v -> {
             prefs.edit()
                     .putString("url", url.getText().toString().trim())
@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
         tela.addView(ligar);
 
         Button desligar = new Button(this);
-        desligar.setText("Desligar");
+        desligar.setText("Disconnect");
         desligar.setOnClickListener(v -> stopService(new Intent(this, PunhoService.class)));
         tela.addView(desligar);
 

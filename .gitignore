@@ -14,3 +14,7 @@ dados/*.json
 dados/eventos.jsonl
 dados/slides/
 dados/logs/
+# WristNext (Windows)
+wristnext.apk
+*.idsig
+.ruff_cache/
