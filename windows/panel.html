@@ -156,7 +156,7 @@ async function refresh() {
     $("count").textContent = d.siyah ? "—" : d.sayac;
     $("line").textContent = d.linha;
     setState("phone", "phoneText", d.telefon, "Connected", "Waiting");
-    setState("ppt", "pptText", d.ppt, "Focused", "Not focused", "warn");
+    setState("ppt", "pptText", d.ppt, "Focused", d.ppt_acik ? "Open · click slides" : "Not running", d.ppt_acik ? "warn" : "");
     $("url").textContent = d.url;
     $("apkHint").textContent = "Scan with the phone camera";
     $("recent").innerHTML = d.log.length

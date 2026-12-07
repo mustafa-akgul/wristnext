@@ -146,10 +146,24 @@ def son_basislar(n=6):
     return cikti
 
 
+_PPT_ACIK = {"t": 0.0, "v": False}
+
+
+def ppt_acik():
+    """PowerPoint çalışıyor mu (3 sn önbellekli; tasklist hafif ama her saniye gerekmez)."""
+    import subprocess
+    if time.time() - _PPT_ACIK["t"] > 3:
+        r = subprocess.run(["tasklist", "/FI", "IMAGENAME eq POWERPNT.EXE", "/NH"],
+                           capture_output=True, text=True, creationflags=0x08000000)
+        _PPT_ACIK.update(t=time.time(), v="powerpnt.exe" in r.stdout.lower())
+    return _PPT_ACIK["v"]
+
+
 def yonetim_durum():
     m = central.C.por_id["ppt"]
     pencere = on_pencere_programi()
     return {
+        "ppt_acik": ppt_acik(),
         "url": f"http://{IP}:{PORTA}",
         "linha": central.C.linha,
         "telefon": time.time() - TELEFON["son"] < 35,
