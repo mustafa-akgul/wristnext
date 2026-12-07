@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/mustafa-akgul/wristnext/releases/latest"><img src="https://img.shields.io/github/v/release/mustafa-akgul/wristnext?style=flat-square&label=download&color=2f6fed" alt="Download"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2f6fed?style=flat-square" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Android-8%2B-2f6fed?style=flat-square" alt="Android 8+">
   <img src="https://img.shields.io/badge/price-free-22c55e?style=flat-square" alt="Free">
@@ -44,8 +45,8 @@
 **1. Start it on your PC**
 Download this repo and double-click `WristNext.bat`. A small control panel opens.
 
-**2. Install the phone app**
-In the panel, open **Install on phone** and scan the QR code. Install, open, tap **Connect**.
+**2. Pair your phone**
+In the panel, open **Pair phone** and scan the QR code with your phone's camera. Tap **Install the app**, then **Connect**.
 
 **3. Present**
 Open **Music** on your watch. Start your slide show in PowerPoint and click the slide once.
@@ -87,8 +88,7 @@ Slides only move while PowerPoint is in front, so a stray tap never types into a
 
 ## What you need
 
-- A Windows 10 or 11 PC with [Python](https://www.python.org/downloads/) and [Android Studio](https://developer.android.com/studio) installed
-  (Android Studio is used once, to build your personal copy of the phone app)
+- A Windows 10 or 11 PC with [Python](https://www.python.org/downloads/) installed
 - An Android phone with **Mi Fitness**, paired with your watch
 - Phone and PC on the same Wi-Fi
 

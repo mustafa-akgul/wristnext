@@ -35,7 +35,7 @@ import java.util.concurrent.Executors;
  * pra central no PC e mostra a linha que ela mandar. Toda a lógica mora no PC.
  */
 public class PunhoService extends Service {
-    static final String VERSAO = "1.0";
+    static final String VERSAO = "1.1";
     static final String CANAL_FIXO = "punho_fixo";
     static final String CANAL_AVISO = "punho_resultado";
 

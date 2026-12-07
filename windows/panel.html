@@ -120,12 +120,12 @@
 
     <details id="pair">
       <summary>
-        <svg class="i"><use href="#i-qr"/></svg>Install on phone
+        <svg class="i"><use href="#i-qr"/></svg>Pair phone
         <svg class="i chev down"><use href="#i-down"/></svg>
         <svg class="i chev up"><use href="#i-up"/></svg>
       </summary>
       <div class="qr">
-        <img id="qr" alt="QR code for the Android app">
+        <img id="qr" alt="QR code to pair the phone">
         <code id="url"></code>
         <div class="hint" id="apkHint"></div>
       </div>
@@ -158,7 +158,7 @@ async function refresh() {
     setState("phone", "phoneText", d.telefon, "Connected", "Waiting");
     setState("ppt", "pptText", d.ppt, "Focused", "Not focused", "warn");
     $("url").textContent = d.url;
-    $("apkHint").textContent = d.apk ? "" : "Build the app first: windows\\build_apk.ps1";
+    $("apkHint").textContent = "Scan with the phone camera";
     $("recent").innerHTML = d.log.length
       ? d.log.map(x => `<span class="chip"><svg class="i"><use href="#${ICON[x.tus] || "i-next"}"/></svg>${x.saat.slice(0, 5)}</span>`).join("")
       : '<span class="empty">No presses yet</span>';

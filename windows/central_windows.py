@@ -97,11 +97,41 @@ def _yerel_mi(adres):
     return a.is_loopback or bool(getattr(a, "ipv4_mapped", None) and a.ipv4_mapped.is_loopback)
 
 
-APK = KOK / "wristnext.apk"  # windows/build_apk.ps1 üretir
+APK = KOK / "wristnext.apk"  # WristNext.bat indirir ya da windows/build_apk.ps1 üretir
+RELEASE_APK = "https://github.com/mustafa-akgul/wristnext/releases/latest/download/wristnext.apk"
+APP_ID = "io.github.mustafaakgul.wristnext"
 
 
-def apk_linki():
-    return f"http://{IP}:{PORTA}/app.apk?t={central.TOKEN}"
+def pair_linki():
+    """Panel QR'ı: telefonda eşleşme sayfasını açar (anahtar adreste)."""
+    return f"http://{IP}:{PORTA}/pair?t={central.TOKEN}"
+
+
+def pair_sayfasi():
+    """Telefonda açılan sayfa: 1) uygulamayı indir 2) bağlan (wristnext://pair ile)."""
+    from html import escape
+    from urllib.parse import quote
+    adres, anahtar = f"http://{IP}:{PORTA}", central.TOKEN
+    indir = f"/app.apk?t={quote(anahtar)}" if APK.exists() else RELEASE_APK
+    derin = f"wristnext://pair?u={quote(adres, safe='')}&k={quote(anahtar, safe='')}"
+    niyet = (f"intent://pair?u={quote(adres, safe='')}&k={quote(anahtar, safe='')}"
+             f"#Intent;scheme=wristnext;package={APP_ID};S.browser_fallback_url={quote(RELEASE_APK, safe='')};end")
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>WristNext</title>
+<style>
+ body{{margin:0;background:#0e1013;color:#e6e8eb;font:16px/1.45 system-ui,sans-serif;display:flex;justify-content:center;padding:28px 18px}}
+ main{{width:100%;max-width:360px}} h1{{font-size:20px;margin:0 0 4px}} p{{color:#8a919c;margin:0 0 22px;font-size:14px}}
+ a.b{{display:flex;align-items:center;gap:12px;text-decoration:none;color:#e6e8eb;background:#16191e;border:1px solid #272c35;
+      border-radius:12px;padding:16px;margin-bottom:12px;font-weight:600}}
+ a.b.p{{background:#2f6fed;border-color:#2f6fed}} a.b span{{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+      background:rgba(255,255,255,.12);font-size:14px;flex:none}} small{{display:block;font-weight:400;color:#c9cdd3;font-size:13px}}
+ .alt{{font-size:13px;color:#8a919c;text-align:center;margin-top:18px}} .alt a{{color:#8a919c}}
+</style></head><body><main>
+<h1>WristNext</h1><p>Pair this phone with {escape(adres)}</p>
+<a class="b" href="{escape(indir)}"><span>1</span><div>Install the app<small>Skip if it's already installed</small></div></a>
+<a class="b p" href="{escape(niyet)}"><span>2</span><div>Connect<small>Opens WristNext and saves this PC</small></div></a>
+<div class="alt">Connect didn't open the app? <a href="{escape(derin)}">Try this link</a></div>
+</main></body></html>"""
 
 
 def son_basislar(n=6):
@@ -134,7 +164,7 @@ def yonetim_durum():
 def qr_svg():
     import qrcode
     import qrcode.image.svg
-    return qrcode.make(apk_linki(), image_factory=qrcode.image.svg.SvgPathImage, box_size=8, border=1).to_string()
+    return qrcode.make(pair_linki(), image_factory=qrcode.image.svg.SvgPathImage, box_size=8, border=1).to_string()
 
 
 class HandlerWindows(central.Handler):
@@ -188,6 +218,10 @@ class HandlerWindows(central.Handler):
     def do_GET(self):
         if self._yonetim("GET") or self._kapali():
             return
+        if urlparse(self.path).path == "/pair":
+            if not self._autorizado(parse_qs(urlparse(self.path).query)):
+                return
+            return self._enviar(200, pair_sayfasi(), "text/html; charset=utf-8")
         if urlparse(self.path).path == "/app.apk":
             if not self._autorizado(parse_qs(urlparse(self.path).query)):
                 return

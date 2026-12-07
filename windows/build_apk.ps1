@@ -1,8 +1,7 @@
 ﻿# build.sh'nin Windows karşılığı: javac -> d8 -> aapt2 -> zipalign -> apksigner (Gradle yok).
 # Gerekenler: JDK 17+ ve Android SDK (build-tools 36.0.0 + platforms/android-34).
 # Çalıştırma (punho klasöründen):  powershell -ExecutionPolicy Bypass -File windows\build_apk.ps1
-# İsteğe bağlı: -Url http://192.168.1.20:8787  (yoksa bu PC'nin yerel ağ IP'si kullanılır)
-param([string]$Url)
+# Genel APK: içinde adres ya da anahtar yok (GitHub Releases'e konabilir). Telefon panel QR'ı ile eşleşir.
 # 'Continue': PowerShell 5.1 araçların stderr'ini hata sanmasın; her adım $LASTEXITCODE ile kontrol ediliyor
 $ErrorActionPreference = 'Continue'
 $Kok = Split-Path -Parent $PSScriptRoot
@@ -27,9 +26,9 @@ $env:Path = "$JDK\bin;$env:Path"
 if (Test-Path build) { Remove-Item -Recurse -Force build }
 New-Item -ItemType Directory -Force build\classes, build\dex | Out-Null
 
-# Uygulama central'ın adresini ve token'ı içinde taşır (uygulamada sonradan değiştirilebilir)
-$TOKEN = (python -X utf8 config.py token).Trim()
-if (-not $Url) { $Url = (python -X utf8 windows\central_windows.py --url).Trim() }
+# Adres ve anahtar boş: eşleşme sırasında (wristnext://pair) uygulamaya kaydedilir
+$TOKEN = ''
+$Url = ''
 $kaynak = @"
 package com.canpse.punho;
 final class BuildToken {
@@ -72,4 +71,4 @@ if ($LASTEXITCODE) { throw "apksigner başarısız" }
 if ($LASTEXITCODE) { throw "imza doğrulanamadı" }
 Remove-Item -ErrorAction SilentlyContinue wristnext.apk.idsig
 
-Write-Host "Built: $Kok\wristnext.apk  (server: $Url)"
+Write-Host "Built: $Kok\wristnext.apk"

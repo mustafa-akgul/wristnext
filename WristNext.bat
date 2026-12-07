@@ -10,8 +10,9 @@ curl -s -o nul "%PANEL%/durum" && goto open
 rem First run: Python packages
 python -c "import pynput, qrcode" 2>nul || python -m pip install --quiet pynput "qrcode[pil]"
 
-rem First run: build the Android app if the SDK is available (optional)
-if not exist wristnext.apk powershell -NoProfile -ExecutionPolicy Bypass -File windows\build_apk.ps1
+rem First run: download the phone app (the pairing page also links to it on GitHub)
+if not exist wristnext.apk curl -sfL -o wristnext.apk https://github.com/mustafa-akgul/wristnext/releases/latest/download/wristnext.apk
+if exist wristnext.apk for %%A in (wristnext.apk) do if %%~zA LSS 1000 del wristnext.apk
 
 start "WristNext server" /min python -X utf8 windows\central_windows.py
 

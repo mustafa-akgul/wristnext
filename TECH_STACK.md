@@ -37,7 +37,8 @@ becomes an HTTP request to the PC. The PC answers with one line of text, which t
 |---|---|---|
 | `POST /botao?b=proxima\|anterior\|play` | Phone | A button press. Returns the new watch line |
 | `GET /espera?versao=N` | Phone | Long poll (up to 25 s) for watch line changes |
-| `GET /app.apk?t=KEY` | Phone browser | Download the app (the QR code points here) |
+| `GET /pair?t=KEY` | Phone browser | Pairing page (the panel QR code points here) |
+| `GET /app.apk?t=KEY` | Phone browser | Download the app from this PC (falls back to GitHub Releases) |
 | `GET /yonetim`, `/yonetim/durum`, `/yonetim/qr.svg` | This PC only | Control panel and its status |
 | `POST /yonetim/sifirla`, `/yonetim/kapat` | This PC only | Reset counter, stop server |
 
@@ -45,8 +46,8 @@ becomes an HTTP request to the PC. The PC answers with one line of text, which t
 
 - **Bind address.** The server listens on the PC's Wi-Fi address and `127.0.0.1`, never `0.0.0.0`.
 - **Private networks only.** Requests from addresses outside private ranges get `403`.
-- **Key.** `token.txt` is generated on first run (`secrets.token_urlsafe`). It is compiled into your copy of
-  the app and sent as `X-Token` on every request. Without it: `403`.
+- **Key.** `token.txt` is generated on first run (`secrets.token_urlsafe`). The phone receives it during
+  pairing and sends it as `X-Token` on every request. Without it: `403`. The app asks before saving a new PC.
 - **Panel.** `/yonetim` routes answer only to loopback clients. From the network they return `404`.
 - **Reduced surface.** The server core comes from punho, which has more modes. WristNext loads only the
   slide mode and returns `404` for the other routes (approval hooks, notifications, menu editing).
@@ -63,17 +64,25 @@ Windows Firewall rule limited to this port and the local subnet (admin PowerShel
 New-NetFirewallRule -DisplayName "WristNext" -Direction Inbound -Protocol TCP -LocalPort 8787 -RemoteAddress LocalSubnet -Profile Private -Action Allow
 ```
 
+## Pairing
+
+1. The panel QR code opens `http://PC:8787/pair?t=KEY` in the phone browser.
+2. **Install the app** downloads `wristnext.apk` from the PC, or from the latest GitHub release.
+3. **Connect** opens `wristnext://pair?u=ADDRESS&k=KEY` (as an Android `intent://` link). The app asks for
+   confirmation, saves both values and connects.
+
+The released APK is the same for everyone and contains no address or key.
+
 ## Building the phone app
 
-`WristNext.bat` builds it on first run when `wristnext.apk` is missing. To rebuild manually:
+`WristNext.bat` downloads the app from the latest GitHub release on first run. To build it yourself:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File windows\build_apk.ps1
 ```
 
 Needs JDK 17+ and the Android SDK with `platforms;android-34` and `build-tools;36.0.0` (Android Studio installs
-both). The script finds them in `%LOCALAPPDATA%\Android\Sdk` or `ANDROID_HOME`. The PC's address and the key
-are written into the app at build time; both can be edited in the app later.
+both). The script finds them in `%LOCALAPPDATA%\Android\Sdk` or `ANDROID_HOME`.
 
 Application id: `io.github.mustafaakgul.wristnext`, so it installs alongside punho.
 

@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/mustafa-akgul/wristnext/releases/latest"><img src="https://img.shields.io/github/v/release/mustafa-akgul/wristnext?style=flat-square&label=indir&color=2f6fed" alt="İndir"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2f6fed?style=flat-square" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/Android-8%2B-2f6fed?style=flat-square" alt="Android 8+">
   <img src="https://img.shields.io/badge/fiyat-ücretsiz-22c55e?style=flat-square" alt="Ücretsiz">
@@ -44,8 +45,8 @@
 **1. Bilgisayarda başlat**
 Bu repoyu indir, `WristNext.bat` dosyasına çift tıkla. Küçük bir kontrol paneli açılır.
 
-**2. Telefon uygulamasını kur**
-Panelde **Install on phone** bölümünü aç, QR kodu okut. Kur, aç, **Connect**'e dokun.
+**2. Telefonu eşle**
+Panelde **Pair phone** bölümünü aç, QR kodu telefon kamerasıyla okut. **Install the app**'e, ardından **Connect**'e dokun.
 
 **3. Sun**
 Saatte **Müzik**'i aç. PowerPoint'te sunumu başlat ve slayta bir kez tıkla.
@@ -87,8 +88,7 @@ Slaytlar yalnızca PowerPoint öndeyken ilerler; yanlışlıkla basılan bir tu�
 
 ## Gerekenler
 
-- [Python](https://www.python.org/downloads/) ve [Android Studio](https://developer.android.com/studio) kurulu Windows 10 veya 11 bilgisayar
-  (Android Studio bir kez, telefon uygulamanın sana özel kopyasını derlemek için kullanılır)
+- [Python](https://www.python.org/downloads/) kurulu Windows 10 veya 11 bilgisayar
 - **Mi Fitness** kurulu ve saatle eşli Android telefon
 - Telefon ve bilgisayar aynı Wi-Fi'da
 
