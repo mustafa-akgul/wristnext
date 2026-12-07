@@ -2,79 +2,118 @@
   <img src="docs/cover.png" alt="WristNext" width="100%">
 </p>
 
-# WristNext
+<h1 align="center">WristNext</h1>
 
-Xiaomi veya Redmi saatini Windows'ta PowerPoint kumandası olarak kullanın.
+<p align="center">
+  <b>Sonraki slayt. Bileğinden.</b><br>
+  Xiaomi veya Redmi saatini PowerPoint kumandasına çevir.
+</p>
 
-Saatin zaten müzik kontrolü var. Telefondaki küçük bir Android uygulaması kendini müzik çalar olarak tanıtır;
-saatin ⏮ ⏯ ⏭ tuşları ona gelir. Uygulama her basışı Wi-Fi üzerinden bilgisayara iletir, bilgisayar da bunu
-PowerPoint için ok tuşuna çevirir. Ek donanım yok, saate bir şey kurulmuyor.
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2f6fed?style=flat-square" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/Android-8%2B-2f6fed?style=flat-square" alt="Android 8+">
+  <img src="https://img.shields.io/badge/fiyat-ücretsiz-22c55e?style=flat-square" alt="Ücretsiz">
+  <img src="https://img.shields.io/badge/lisans-MIT-8a919c?style=flat-square" alt="MIT">
+</p>
 
-[English](README.md)
+<p align="center">
+  <a href="#başla">Başla</a> · <a href="#sık-sorulanlar">Sık sorulanlar</a> · <a href="TECH_STACK.md">Nasıl çalışır</a> · <a href="README.md">English</a>
+</p>
 
-| Saat | PowerPoint |
-|:---:|---|
-| ⏭ | Sonraki slayt (Sağ ok) |
-| ⏮ | Önceki slayt (Sol ok) |
-| ⏯ | Siyah ekran aç / kapat (B) |
+---
 
-## Gerekenler
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Bas, geçsin</h3>
+      Saatte ⏭'e bas, sonraki slayt gelsin. ⏮ geri alır, ⏯ ekranı karartır.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Saate uygulama yok</h3>
+      Saatin kendi Müzik kontrolleriyle çalışır. Saate hiçbir şey kurulmaz.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Wi-Fi'ında kalır</h3>
+      Hesap yok, bulut yok. Telefon bilgisayarla yalnızca yerel ağ üzerinden konuşur.
+    </td>
+  </tr>
+</table>
 
-- Windows 10 veya 11, Python 3.10+
-- Mi Fitness kurulu, saatle eşli Android 8+ telefon. **Redmi Watch 5 Active** ile denendi.
-- Telefon ve bilgisayar aynı Wi-Fi'da
-- Telefon uygulamasını derlemek için JDK 17+ ve Android SDK (platform 34, build-tools 36.0.0).
-  Android Studio ikisini de kurar.
+## Başla
 
-## Kurulum
+**1. Bilgisayarda başlat**
+Bu repoyu indir, `WristNext.bat` dosyasına çift tıkla. Küçük bir kontrol paneli açılır.
 
-1. Repoyu klonlayın, **`WristNext.bat`** dosyasına çift tıklayın.
-   İlk açılışta iki Python paketi (`pynput`, `qrcode`) kurulur ve `wristnext.apk` derlenir.
-2. Açılan panelde **Install on phone** bölümünü açın, QR kodu telefonla okutun ve uygulamayı kurun.
-3. Telefonda WristNext'i açın, bildirim iznini verin, **Connect**'e dokunun.
-4. Saatte **Müzik** uygulamasını açın. Ekranda `Ready →` yazmalı.
-5. PowerPoint'te sunumu başlatın (F5) ve slayta bir kez tıklayın.
+**2. Telefon uygulamasını kur**
+Panelde **Install on phone** bölümünü aç, QR kodu okut. Kur, aç, **Connect**'e dokun.
 
-Sonraki sunumlarda yalnızca 1. ve 5. adım yeterli.
+**3. Sun**
+Saatte **Müzik**'i aç. PowerPoint'te sunumu başlat ve slayta bir kez tıkla.
 
-## Panel
+Bu kadar. Sonraki sunumlarda 1. ve 3. adım yeterli.
 
-<img src="docs/panel.png" alt="WristNext paneli" width="300" align="right">
+## Tuşlar
 
-- **Phone**: telefon bağlıyken yeşil.
-- **PowerPoint**: PowerPoint öndeki pencereyse yeşil. Tuşlar yalnızca o zaman gönderilir; yanlışlıkla
-  basılan bir tuş başka bir uygulamaya yazılmaz. Saat bunun yerine `No PowerPoint` gösterir.
-- Çipler son basılan tuşları gösterir.
-- **Reset** slayt sayacını sıfırlar, **Stop** sunucuyu kapatır.
+| Saatte | PowerPoint'te |
+|:---:|:---|
+| ⏭ | Sonraki slayt |
+| ⏮ | Önceki slayt |
+| ⏯ | Siyah ekran aç / kapat |
 
-Panel yalnızca bu bilgisayardan açılır.
+## Kontrol paneli
+
+<img src="docs/panel.png" alt="WristNext kontrol paneli" width="280" align="right">
+
+Hazır olup olmadığını tek bakışta görürsün:
+
+- **Phone** telefon bağlanınca yeşil olur.
+- **PowerPoint** slaytlar öndeyken yeşil olur.
+- Saat önizlemesi, saatinde ne yazıyorsa onu gösterir.
+- Son basışlar, sayaç sıfırlama ve kapatma düğmesi.
+
+Slaytlar yalnızca PowerPoint öndeyken ilerler; yanlışlıkla basılan bir tuş başka uygulamaya yazılmaz.
 
 <br clear="right">
 
-## Ağ ve güvenlik
+## Neden WristNext
 
-- Sunucu yalnızca Wi-Fi adresinizde ve `127.0.0.1`'de dinler. Özel ağ dışından gelen istekler reddedilir.
-- Telefondan gelen her istek bir anahtar taşır. Anahtar ilk açılışta `token.txt`'ye üretilir, sizin
-  uygulamanıza gömülür ve git'e girmez.
-- Ağınızın dışına hiçbir şey gönderilmez.
-- Windows Güvenlik Duvarı sorarsa Python'a **Özel** ağlarda izin verin.
+| | WristNext | Yaygın sunum uygulamaları |
+|---|:---:|:---:|
+| Xiaomi / Redmi saatler | ✓ | Çoğu Apple Watch veya Wear OS |
+| Saate uygulama | Gerekmez | Gerekir |
+| Hesap veya abonelik | Yok | Çoğunlukla var |
+| İnternetsiz (yerel Wi-Fi) | ✓ | Değişir |
+| Açık kaynak | ✓ | Nadiren |
 
-## Sorun giderme
+## Gerekenler
 
-| Belirti | Çözüm |
-|---|---|
-| Saatte başka uygulamanın şarkısı var | Diğer çalarları durdurun, uygulamada Disconnect / Connect |
-| Saatte `PC offline` | Aynı Wi-Fi mı? `WristNext.bat` açık mı? Güvenlik duvarı |
-| Ağ değişti, IP değişti | Telefondaki adresi düzeltin ya da `wristnext.apk`'yı silip `WristNext.bat`'ı yeniden açın |
-| Saatte `No PowerPoint` | Slayt gösterisine bir kez tıklayın |
-| Salonun Wi-Fi'ı cihazları birbirinden ayırıyor | Bilgisayarı telefonun hotspot'una bağlayın, uygulamadaki adresi güncelleyin |
+- [Python](https://www.python.org/downloads/) ve [Android Studio](https://developer.android.com/studio) kurulu Windows 10 veya 11 bilgisayar
+  (Android Studio bir kez, telefon uygulamanın sana özel kopyasını derlemek için kullanılır)
+- **Mi Fitness** kurulu ve saatle eşli Android telefon
+- Telefon ve bilgisayar aynı Wi-Fi'da
 
-## Teşekkür
+**Redmi Watch 5 Active** ile denendi. Müzik kontrolü olan diğer Xiaomi ve Redmi saatlerin de aynı şekilde çalışması beklenir.
 
-Lucas Campestrini'nin [punho](https://github.com/canpse/punho) projesi (MIT) üzerine kurulu. punho Linux'ta
-çalışır ve daha fazla modu vardır. Bu repo onun telefon uygulamasını ve sunucu çekirdeğini kullanır; Windows tuş
-gönderimi, yalnızca yerel ağda dinleme, kontrol paneli ve Windows derleme betiği ekler.
+## Sık sorulanlar
 
-## Lisans
+**Google Slides veya Keynote ile çalışır mı?**
+Şu an Windows'ta PowerPoint için.
 
-[MIT](LICENSE)
+**Saatte `PC offline` yazıyor.**
+Telefon ve bilgisayar aynı Wi-Fi'da mı, `WristNext.bat` açık mı bak. Windows güvenlik duvarı sorarsa özel ağlarda izin ver.
+
+**Saatte başka uygulamanın şarkısı görünüyor.**
+Diğer müzik uygulamalarını durdur, WristNext'te Disconnect ve Connect'e dokun.
+
+**Saatte `No PowerPoint` yazıyor.**
+PowerPoint öne gelsin diye slayt gösterisine bir kez tıkla.
+
+**Salonun Wi-Fi'ı cihazları birbirine göstermiyor.**
+Bilgisayarı telefonun hotspot'una bağla, telefondaki adresi güncelle.
+
+**Bilgisayarım ağa açık mı oluyor?**
+Hayır. WristNext yalnızca yerel ağda dinler, her istek özel bir anahtar ister ve kontrol paneli yalnızca senin bilgisayarında açılır. Ayrıntılar [TECH_STACK.md](TECH_STACK.md)'de.
+
+---
+
+<sub>Lucas Campestrini'nin <a href="https://github.com/canpse/punho">punho</a> projesi üzerine kurulu. <a href="LICENSE">MIT Lisansı</a> ile yayınlanır.</sub>
